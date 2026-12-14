@@ -15,8 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#14201a);--ink:light-dark(#1d2a22,#efe9dc);--soft:light-dark(#5b6a60,#b5bfb7);--card:light-dark(#fff,#1c2b23);--line:light-dark(#e6dccb,#2d4035);--green:#1f4a33;--deep:#14321f;--gold:#f2a516;--wa:#1aa34a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#fbf7ef;--ink:#1d2a22;--soft:#5b6a60;--card:#fff;--line:#e6dccb;--green:#1f4a33;--deep:#14321f;--gold:#f2a516;--wa:#1aa34a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14201a;--ink:#efe9dc;--soft:#b5bfb7;--card:#1c2b23;--line:#2d4035}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#14201a;--ink:#efe9dc;--soft:#b5bfb7;--card:#1c2b23;--line:#2d4035}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
 h1,h2,h3{font-family:"Noto Serif Bengali","Noto Sans Bengali",serif;line-height:1.15;margin:0}
@@ -144,9 +145,10 @@ footer{padding:10px 0 30px;color:var(--soft);font-size:14px}
 </div></div>
 
 <style>
-.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.66);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .sheet.open{display:flex}
-.panel{background:var(--bg);width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
+body.lock{overflow:hidden}body.lock .bar{visibility:hidden}
+.panel{background:#fbf7ef;background:var(--bg);color:var(--ink);width:100%;max-width:560px;max-height:94vh;max-height:94dvh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
 @media(min-width:600px){.sheet{align-items:center}.panel{border-radius:18px}}
 .panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .panel h2{font-size:24px}
@@ -276,8 +278,8 @@ function check(){
  if (bad.length) $(bad[0]).focus();
  return !bad.length;
 }
-const open = () => { $('sheet').classList.add('open'); track('InitiateCheckout',{value:totals().total,currency:'INR'}); $('nm').focus(); };
-const close = () => $('sheet').classList.remove('open');
+const open = () => { $('sheet').classList.add('open'); document.body.classList.add('lock'); track('InitiateCheckout',{value:totals().total,currency:'INR'}); };
+const close = () => { $('sheet').classList.remove('open'); document.body.classList.remove('lock'); };
 const addSet = () => { set = set ? 0 : 1; render(); };
 
 $('grid').addEventListener('click', e => {
